@@ -11,5 +11,8 @@
     "start": "node --env-file=.env server.js",
     "start:env": "node server.js",
     "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
   }
 }
