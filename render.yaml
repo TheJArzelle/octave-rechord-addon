@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: octave-rechord
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm run start:env
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADDON_SECRET
+        sync: false
+      - key: MEDIA_SECRET
+        sync: false
+      - key: MEDIA_URL_TTL_SECONDS
+        value: "900"
+      - key: OCTAVE_MUSIC_BASE
+        value: https://music.octavestreaming.com
+      - key: OCTAVE_SEARCH_PATH
+        value: /api/search
+      - key: OCTAVE_SEARCH_PARAM
+        value: q
+      - key: OCTAVE_MAX_RESULTS
+        value: "40"
+      - key: OCTAVE_PREVIEW_CACHE_TTL_SECONDS
+        value: "1800"
+      - key: OCTAVE_REQUEST_TIMEOUT_MS
+        value: "15000"
+      - key: OCTAVE_DEBUG
+        value: "0"
